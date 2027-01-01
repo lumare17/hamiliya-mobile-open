@@ -1,0 +1,63 @@
+diff --git a/android/src/main/java/expo/modules/medialibrary/next/objects/asset/factories/AssetLegacyFactory.kt b/android/src/main/java/expo/modules/medialibrary/next/objects/asset/factories/AssetLegacyFactory.kt
+--- a/android/src/main/java/expo/modules/medialibrary/next/objects/asset/factories/AssetLegacyFactory.kt
++++ b/android/src/main/java/expo/modules/medialibrary/next/objects/asset/factories/AssetLegacyFactory.kt
+@@ -1,14 +1,17 @@
+ package expo.modules.medialibrary.next.objects.asset.factories
+ 
++import android.content.ContentValues
+ import android.content.Context
+ import android.media.MediaScannerConnection
+ import android.net.Uri
+ import android.os.Build
++import android.provider.MediaStore
+ import androidx.annotation.DeprecatedSinceApi
+ import androidx.core.net.toFile
+ import expo.modules.medialibrary.next.exceptions.AssetCouldNotBeCreated
+ import expo.modules.medialibrary.next.exceptions.ContentResolverNotObtainedException
+ import expo.modules.medialibrary.next.extensions.getOrThrow
++import expo.modules.medialibrary.next.extensions.resolver.insertPendingAsset
+ import expo.modules.medialibrary.next.extensions.safeCopy
+ import expo.modules.medialibrary.next.objects.wrappers.RelativePath
+ import expo.modules.medialibrary.next.objects.asset.Asset
+@@ -54,6 +57,41 @@
+   }
+ 
+   override suspend fun create(filePath: Uri, relativePath: RelativePath?): Asset = withContext(Dispatchers.IO) {
++    // Android 10 supports adding this app's own asset through MediaStore without
++    // storage permission, even though the remaining legacy operations predate it.
++    if (Build.VERSION.SDK_INT == Build.VERSION_CODES.Q) {
++      val resolver = contentResolver
++      val mimeType = resolver.getType(filePath)?.let { MimeType(it) }
++        ?: MimeType.from(filePath)
++      val displayName = filePath.lastPathSegment ?: "asset"
++      val path = relativePath ?: RelativePath.create(mimeType)
++      val pendingUri = resolver.insertPendingAsset(displayName, mimeType, path)
++      try {
++        ensureActive()
++        val input = resolver.openInputStream(filePath)
++          ?: throw AssetCouldNotBeCreated("Failed to create asset: input stream unavailable")
++        input.use { source ->
++          val output = resolver.openOutputStream(pendingUri)
++            ?: throw AssetCouldNotBeCreated("Failed to create asset: output stream unavailable")
++          output.use { destination -> source.copyTo(destination) }
++        }
++        ensureActive()
++        val values = ContentValues().apply {
++          put(MediaStore.MediaColumns.IS_PENDING, 0)
++        }
++        if (resolver.update(pendingUri, values, null, null) != 1) {
++          throw AssetCouldNotBeCreated("Failed to create asset: could not publish MediaStore item")
++        }
++        return@withContext create(pendingUri)
++      } catch (failure: Throwable) {
++        try {
++          resolver.delete(pendingUri, null, null)
++        } catch (cleanupFailure: Throwable) {
++          failure.addSuppressed(cleanupFailure)
++        }
++        throw failure
++      }
++    }
+     systemPermissionsDelegate.requireWritePermissions()
+     val destinationDirectory = createDestinationDirectory(filePath, relativePath)
+     val destinationFile = filePath

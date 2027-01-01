@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "patches": {
+    "braces@3.0.3": {
+      "patchSha256": "34d89704f0027012ab789813bf8c7b6e3542149f71fa12a9d76b829ec1a163d2",
+      "files": {
+        "lib/assert-depth.js": "a8ec53437406886e8293d65bdd18d7daad9cf5cba20d9bd3c585df8b5251216c",
+        "lib/compile.js": "00ccaad06e613456eb3fad64570b7a71e024ef20137c19b9ac8dbca57354d9f6",
+        "lib/expand.js": "864a931c76f644a5f71ac809b744c59bc509a4a4dd36b87f842e0bd8d75a2dec",
+        "lib/parse.js": "cf6b5ce3ef3636d5df19daaa85baca5180c6f666d07f91c544f3475d35c3c6ef",
+        "lib/stringify.js": "715f996bbca8ecb1d4ca83648f7f68806b951af391920f020ef93d226575c6b7"
+      }
+    },
+    "expo-media-library@58.0.12": {
+      "kind": "local-compatibility",
+      "patchSha256": "ad364d0323d512be5d4f56e9c1c52bf79e2eb55eae9fe54801b0e6529be872a8",
+      "files": {
+        "android/src/main/java/expo/modules/medialibrary/next/objects/asset/factories/AssetLegacyFactory.kt": "446e261d91b04ba326e31105b85d582aea071125011a93e559efae10e9c2994b"
+      },
+      "originalFiles": {
+        "android/src/main/java/expo/modules/medialibrary/next/objects/asset/factories/AssetLegacyFactory.kt": "b44467b2dcd8ced282c80d13aca47715337a382dc537c111d3c9502b8b765171"
+      },
+      "provenance": "Local application Android10 compatibility repair; not an upstream security-advisory backport",
+      "scope": "Exact API29 MediaStore add-only path; no new permissions, pre29 and API30+ paths unchanged",
+      "sourceReview": "outputs/android-regression-20261101/review/api29-candidate/candidate-manifest.json",
+      "requiresSourceBuild": {
+        "configPath": "expo.autolinking.android.buildFromSource",
+        "modules": [
+          "expo-media-library"
+        ],
+        "reason": "Source patch is not present in the upstream prebuilt Android AAR"
+      }
+    }
+  },
+  "upstreamReplacements": {
+    "node-forge@1.4.2": {
+      "replaces": "node-forge@1.4.0 local RSA backport",
+      "retiredPatchSha256": "b0fcde121cc66046f7b38f4a81b0a1f7104364bdf89e2c6fdcaf3e7f3481d1a9",
+      "integrity": "sha512-rRtAR5XLJ8gCKd9du4qrKAsgCG1ObGP4gLeNJMa4vYSeq4bmBMOJk5IHkrviBV0q7uoAJlVd8HEQYQSVUb4FGQ==",
+      "source": "https://github.com/digitalbazaar/forge/blob/v1.4.2/CHANGELOG.md",
+      "files": {
+        "lib/rsa.js": "6632e195295ce76f6bb9131ee770dcd6cc1ee4ffac7906302208b00faf95a87f",
+        "lib/pkcs12.js": "4e471bf3e717d940a07b34d5716d988cfa01b143c38c3fc1f8b597cb83d29742",
+        "lib/jsbn.js": "f17e767bfef62490e22a66ec2e12444fe53aee15e838fe572b7808e75194b62d",
+        "lib/pem.js": "e8924037685f22dfb10ea9d1b780a7ae4f4eb3e6c601cef4079e7747bb4c8922",
+        "lib/x509.js": "6749ed90069312a63470cc468d434781494fa3c9d3f2cc194efb2099011f9132",
+        "lib/asn1.js": "77cc3ca2b4c1009e93cf26594232598f253bd3e046f16eb32386c8bf644857b6",
+        "lib/cipherModes.js": "904c168aecdfdf07afce4e38bdc9e0a8f3a799274b8c36d0adae3439a83324a8",
+        "lib/cipher.js": "9dbfb9e9a02a128c9092faf78462221b9092ef0f3555da7ea1f6002aab4819a8",
+        "lib/tls.js": "3d7def7a2e1c568de50c18109d7186c0c83d0384c7f9badab4831722b6233cbe",
+        "lib/http.js": "257276e15b49964f8e5c4037e1bd6b4368aacdc1de4f6f46a45b67ca72728265",
+        "lib/pbe.js": "674750301f7c7d44b7b52c80bde90399aef8ff6021e6d6ccd1553ce3f5768c81"
+      }
+    },
+    "glob@14.0.3": {
+      "replaces": "glob@13.0.6 reviewed security backport",
+      "retiredPatchSha256": "e5bedff48f7d7f927766de11ba91ef4da8f038b67ef0d14a7aba347c43f072da",
+      "retiredPatchPath": "patches/glob@13.0.6.patch",
+      "integrity": "sha512-A1vjIwC3qpdCso45Iw127gnp7sPhqgY8lUQhDrArIs+GbmfaaVPFuoyy7WyLT9EPZCRZ7j7aLdwUhQmHWesEow==",
+      "source": "https://registry.npmjs.org/glob/-/glob-14.0.3.tgz",
+      "sourceReview": "outputs/security-20261102/major-compat/FINDINGS.md",
+      "files": {
+        "dist/commonjs/glob.js": "4d3e7409894bf7ea62c26a6503c8e3276215687d582eeae2ae052ddcca25317e",
+        "dist/commonjs/has-magic.js": "d795c663fbdc40e41275b3d4745d73eb5fe8745eb841a740f1329a3d86db1c95",
+        "dist/commonjs/ignore.js": "4f67a9c6fef8cad9233f4a4e67b6d92c3688a93f8be16838ab7266af8c617759",
+        "dist/commonjs/index.js": "be0581401dff74824abe8ecd4f177d96535fdc1fe1b6698a9b4a4a9c4448bb61",
+        "dist/commonjs/index.min.js": "e0e787fa4b225c70db7aab2886011cae21855ef232908db066ce054c8f8ded16",
+        "dist/commonjs/pattern.js": "1608dc63d9a395dfce8ec61e4fb73f459ff213b624c5323e4bfbc8b6e2778c38",
+        "dist/commonjs/processor.js": "6ed7bff55123d39c38a33dd4d910c09349410aad4a9789e07e631f511bf51d03",
+        "dist/commonjs/walker.js": "01c5ee096dbe9aa7266f6bf859ebabc233dde2160322cee321eed734958e5b6e",
+        "dist/esm/glob.js": "0c860d405b7856a292888cda14ba024319ab983cbf861574237ca0cfb1b66e06",
+        "dist/esm/has-magic.js": "63e4c0b96c89e30b6dcee52579f9024bccbd9a98caaa012a6d5e408c3729e7bd",
+        "dist/esm/ignore.js": "90cfb2be460c3bc42df26e468eea58647ccea84de0c90618f21f299ae3e194db",
+        "dist/esm/index.js": "c1c6edeb1f365b61dba99c88592aba8bf36fde8bc6d9f7c515e78086d87e2380",
+        "dist/esm/index.min.js": "2f9b6d6d8afd271d48c25fdf87643983192cfefac359713c341136a39d635d49",
+        "dist/esm/pattern.js": "25151d7323d21e3df22036ef104d814fc03a30614b0f602fc3fa8647820c9325",
+        "dist/esm/processor.js": "2e48ffab67ede96c9ec710775171e66a77277adff4fe2803b8f9c17cd0d92d33",
+        "dist/esm/walker.js": "20446f7048e8234e1fc1ac2c754ebd41217168d7b3a1bebf4d8d00f773aa4cbf"
+      }
+    },
+    "minimatch@11.0.3": {
+      "replaces": "minimatch@10.2.6 reviewed security backport",
+      "retiredPatchSha256": "75fd47ff72a89c04a0110b19ce2ecec34407ccc7f67d50ca9cf6e8c546fb4d44",
+      "retiredPatchPath": "patches/minimatch@10.2.6.patch",
+      "integrity": "sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==",
+      "source": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz",
+      "sourceReview": "outputs/security-20261102/major-compat/FINDINGS.md",
+      "files": {
+        "dist/commonjs/assert-valid-pattern.js": "fcd3b0e6efee67b11249804cc64bf4d22c883395491f79bfb484869d61823600",
+        "dist/commonjs/escape.js": "54b57f8f50c8e834f35a30c1848ac3f79acf8dd85894505f046afaf3965e63a0",
+        "dist/commonjs/index.js": "235c5458355f1449cc100f1cea1a43d45f788a4feb524a83497aa146bea88f32",
+        "dist/commonjs/unescape.js": "bec1bb4483a2c325599949dd6668b5b7daa2dcbe046c5a09899bc8c5b51c08c1",
+        "dist/esm/assert-valid-pattern.js": "90e8d3327d573b9d2391edf03dc7d50c1c0b468d720a4c0fb4a08a36ee5c50dc",
+        "dist/esm/escape.js": "8418e37c202bcd247e76b1c205d4eff9474f15fb76c1db1ef0688cb6a8ec3c94",
+        "dist/esm/index.js": "b238ca70371b1f192817ae9516afaacb566d1df2a7a85e47c6c24f41f1707864",
+        "dist/esm/unescape.js": "2cd61ba96e616969f152445c61ec2ca129a0afd2028ea71309b862a4222304d6"
+      }
+    }
+  },
+  "reviewedTooling": {
+    "@expo/cli": {
+      "version": "58.1.18",
+      "integrity": "sha512-voZUcir9mEwvLKBNqQM6Jy2Yp67z8ONmcINXb6ZrLMayb7yxzwvEnN0eeH8ADzUABKL288pv1eJ1WRqtYxXQ/Q==",
+      "parent": "expo",
+      "parentRange": "^58.1.14",
+      "source": "https://registry.npmjs.org/@expo%2fcli/58.1.18"
+    },
+    "@expo/config": {
+      "version": "58.0.10",
+      "integrity": "sha512-EC2BKXf9nIVrsvpwMOIUw8fyJPLU4moeFFiWhQivpVX9Ta9EUfXjpeoJHhv8Nt7+lx9RfRfZy9sgMsSUVMuRBw==",
+      "parent": "expo",
+      "parentRange": "~58.0.7",
+      "source": "https://registry.npmjs.org/@expo%2fconfig/58.0.10"
+    }
+  },
+  "removedVulnerableToolingPackages": [
+    "zod",
+    "deepmerge"
+  ],
+  "reviewedPeerRuntime": {
+    "expo-constants": {
+      "version": "58.0.14",
+      "integrity": "sha512-ogn/7xLmvkEVYX6SimDkcNDn/d8qZpCTQdBWPnMI+Ry7Sfch0Dz2GIcweqddK4hrkvrSY01TS20BZfMlCpJ75g==",
+      "reason": "Required peer patch of Expo router-server58.0.20, within bundled SDK58 range"
+    },
+    "expo-font": {
+      "version": "58.0.11",
+      "integrity": "sha512-6r7s6xk2L2orvum+x+TY1fzEcMtuCBRQTLgC/Su2uLzNPpT4L+E+S4IAGy8ZIjeVvwk2j2pj+HiZ23O7eh1PGQ==",
+      "reason": "Required peer patch of Expo router-server58.0.20, within bundled SDK58 range"
+    }
+  },
+  "reviewedRouterInterop": {
+    "version": "58.0.26",
+    "integrity": "sha512-NaiGYRmAiwsRLeGLU4yEMeEDHzF1W8rOu1LKjpNgfVEWkPNlpqVjyXzgkPErg7xosQUBs33Dik3uKtz5PpDSUw==",
+    "reason": "Required static route-info export for router-server58.0.20; within existing project and SDK58 bundled ranges",
+    "source": "https://registry.npmjs.org/expo-router/58.0.26"
+  },
+  "reviewedGlobMigration": {
+    "overrides": {
+      "glob@^13.0.0": "14.0.3",
+      "@expo/fingerprint@0.21.6>minimatch@^10.2.2": "11.0.3",
+      "glob@14.0.3>minimatch@^11.0.2": "11.0.3"
+    },
+    "reason": "Reviewed paired major migration; legacy glob13 RegExp consumers cannot accept standalone minimatch11. Original Expo consumers checked with actual installed imports; no claim of original semver-range compatibility.",
+    "consumers": [
+      {
+        "name": "@expo/cli",
+        "version": "58.1.18",
+        "globRange": "^13.0.0"
+      },
+      {
+        "name": "@expo/config",
+        "version": "58.0.10",
+        "globRange": "^13.0.0"
+      },
+      {
+        "name": "@expo/config-plugins",
+        "version": "58.0.10",
+        "globRange": "^13.0.0"
+      },
+      {
+        "name": "@expo/fingerprint",
+        "version": "0.21.6",
+        "globRange": "^13.0.0"
+      },
+      {
+        "name": "@expo/metro-config",
+        "version": "58.0.16",
+        "globRange": "^13.0.0"
+      },
+      {
+        "name": "@expo/config-plugins",
+        "version": "58.0.11",
+        "globRange": "^13.0.0"
+      },
+      {
+        "name": "@expo/metro-config",
+        "version": "58.0.20",
+        "globRange": "^13.0.0"
+      }
+    ],
+    "newDependencies": {
+      "path-scurry": {
+        "version": "3.0.0",
+        "integrity": "sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==",
+        "source": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.0.tgz",
+        "files": {
+          "dist/commonjs/index.js": "9f5ce81965ef974ab74eea7f42d34ca53102f9adb5c86752c0893d464c86c951",
+          "dist/esm/index.js": "0b3f6d847f3e4edc7ca2ede121815045c3bb3f38c0555ad10b93b5f0ca11912b"
+        }
+      },
+      "@isaacs/nonrecursive-glob-match": {
+        "version": "1.0.3",
+        "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
+        "source": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+        "files": {
+          "dist/commonjs/index.js": "a8cb786b8c1efd57c8f341a62e769cbc3bef9d27d9742b01f73e0a4d2c4c6eec",
+          "dist/commonjs/index.min.js": "8218c636c3ade2dd25459f6b0e9397b5cd0890c59eb00fb5eafa475c8297332c",
+          "dist/commonjs/parse-class.js": "7cb0ca86cf8daffc46ddacc8de1a835935bb6176761819d3bb98216fd25bbf5e",
+          "dist/esm/index.js": "973928f7ba6c7a0b6f4de1975f8b0a35e7f9085fca65051ab22762b340156efb",
+          "dist/esm/index.min.js": "16667d34751654c6dbbccca5f691f188d9dbd08ed3aeac51fd2bfce1ab184fb2",
+          "dist/esm/parse-class.js": "26995e1481cf6853c33a541ebf30ee198e9d3796b15441f1cfdc128e3dbd0ab5"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+diff --git a/lib/assert-depth.js b/lib/assert-depth.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..5c401731968c00437d2ff2d042b667b7af2bc98a
+--- /dev/null
++++ b/lib/assert-depth.js
+@@ -0,0 +1,46 @@
++'use strict';
++
++// Local mitigation for GHSA-vfj7-8cjw-p6xm; not an upstream release.
++const MAX_AST_DEPTH = 128;
++
++const assertAstDepth = ast => {
++  const stack = [{ node: ast, depth: 0, index: 0, entered: false }];
++  const ancestors = new Set();
++
++  while (stack.length > 0) {
++    const frame = stack[stack.length - 1];
++    const node = frame.node;
++
++    if (!frame.entered) {
++      if (!node || typeof node !== 'object') {
++        throw new TypeError('Expected an AST node');
++      }
++      if (frame.depth > MAX_AST_DEPTH) {
++        throw new SyntaxError('AST nesting exceeds local safety limit (128)');
++      }
++      if (ancestors.has(node)) {
++        throw new SyntaxError('Cyclic AST nodes are not supported');
++      }
++      if (node.nodes !== undefined && !Array.isArray(node.nodes)) {
++        throw new TypeError('Expected AST node.nodes to be an array');
++      }
++      frame.entered = true;
++      ancestors.add(node);
++    }
++
++    if (!node.nodes || frame.index >= node.nodes.length) {
++      ancestors.delete(node);
++      stack.pop();
++      continue;
++    }
++
++    stack.push({
++      node: node.nodes[frame.index++],
++      depth: frame.depth + 1,
++      index: 0,
++      entered: false
++    });
++  }
++};
++
++module.exports = { MAX_AST_DEPTH, assertAstDepth };
+diff --git a/lib/compile.js b/lib/compile.js
+index dce69beb90ece5c3b0ca234a949418f9f34eedbc..a1e5414d4a106123e9faecb13c721c4caeb0004c 100644
+--- a/lib/compile.js
++++ b/lib/compile.js
+@@ -1,9 +1,12 @@
+ 'use strict';
+ 
++const { assertAstDepth } = require('./assert-depth');
++
+ const fill = require('fill-range');
+ const utils = require('./utils');
+ 
+ const compile = (ast, options = {}) => {
++  assertAstDepth(ast);
+   const walk = (node, parent = {}) => {
+     const invalidBlock = utils.isInvalidBrace(parent);
+     const invalidNode = node.invalid === true && options.escapeInvalid === true;
+diff --git a/lib/expand.js b/lib/expand.js
+index 35b2c41d6afdb8f0197959e26079f266e48370d3..328c7be68b9ec2bdb49ffc4d4695f7a3ae03561b 100644
+--- a/lib/expand.js
++++ b/lib/expand.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const { assertAstDepth } = require('./assert-depth');
++
+ const fill = require('fill-range');
+ const stringify = require('./stringify');
+ const utils = require('./utils');
+@@ -31,6 +33,7 @@ const append = (queue = '', stash = '', enclose = false) => {
+ };
+ 
+ const expand = (ast, options = {}) => {
++  assertAstDepth(ast);
+   const rangeLimit = options.rangeLimit === undefined ? 1000 : options.rangeLimit;
+ 
+   const walk = (node, parent = {}) => {
+diff --git a/lib/parse.js b/lib/parse.js
+index 3a6988e629f52aee6609dc5ec290a5e9ff47cecb..04f64c88748a3079c1d1a88ab08973fbd4586a81 100644
+--- a/lib/parse.js
++++ b/lib/parse.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const { MAX_AST_DEPTH } = require('./assert-depth');
++
+ const stringify = require('./stringify');
+ 
+ /**
+@@ -143,6 +145,10 @@ const parse = (input, options = {}) => {
+      */
+ 
+     if (value === CHAR_LEFT_PARENTHESES) {
++      if (stack.length >= MAX_AST_DEPTH) {
++        throw new SyntaxError('AST nesting exceeds local safety limit (128)');
++      }
++
+       block = push({ type: 'paren', nodes: [] });
+       stack.push(block);
+       push({ type: 'text', value });
+@@ -195,6 +201,10 @@ const parse = (input, options = {}) => {
+      */
+ 
+     if (value === CHAR_LEFT_CURLY_BRACE) {
++      if (stack.length >= MAX_AST_DEPTH) {
++        throw new SyntaxError('AST nesting exceeds local safety limit (128)');
++      }
++
+       depth++;
+ 
+       const dollar = prev.value && prev.value.slice(-1) === '$' || block.dollar === true;
+diff --git a/lib/stringify.js b/lib/stringify.js
+index 8bcf872c31894f81a8c64d9202fd607e4fd7ea2b..fcc442978f0ea7bac328fa11756dd725c0e30bb7 100644
+--- a/lib/stringify.js
++++ b/lib/stringify.js
+@@ -1,8 +1,11 @@
+ 'use strict';
+ 
++const { assertAstDepth } = require('./assert-depth');
++
+ const utils = require('./utils');
+ 
+ module.exports = (ast, options = {}) => {
++  assertAstDepth(ast);
+   const stringify = (node, parent = {}) => {
+     const invalidBlock = options.escapeInvalid && utils.isInvalidBrace(parent);
+     const invalidNode = node.invalid === true && options.escapeInvalid === true;

@@ -1,0 +1,82 @@
+{
+  "name": "hamiliya-mobile-open",
+  "description": "Hamiliya Mobile Open — Expo client with a sample catalog for iOS, Android and web.",
+  "license": "GPL-3.0-only",
+  "version": "0.0.22",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo-google-fonts/cormorant-garamond": "^0.4.1",
+    "@expo-google-fonts/manrope": "^0.4.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-community/slider": "5.2.1",
+    "expo": "~58.0.17",
+    "expo-application": "~58.1.2",
+    "expo-asset": "~58.0.18",
+    "expo-audio": "~58.0.10",
+    "expo-constants": "~58.0.14",
+    "expo-dev-client": "~58.0.14",
+    "expo-font": "~58.0.11",
+    "expo-haptics": "~58.0.7",
+    "expo-image": "~58.0.16",
+    "expo-linear-gradient": "~58.0.3",
+    "expo-linking": "~58.0.14",
+    "expo-media-library": "58.0.12",
+    "expo-router": "58.0.26",
+    "expo-sharing": "~58.0.20",
+    "expo-splash-screen": "~58.0.11",
+    "expo-status-bar": "~58.0.4",
+    "expo-system-ui": "~58.0.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.0",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.10.1",
+    "react-native-screens": "~4.30.0",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "^0.21.4",
+    "react-native-webview": "14.0.1",
+    "react-native-worklets": "0.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start --go",
+    "start:dev": "APP_VARIANT=development expo start --dev-client",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts tests/*.test.mjs",
+    "preview": "expo serve --port 8082",
+    "export:all": "expo export --platform all && node scripts/prepare-web.mjs",
+    "verify:export": "node scripts/verify-export.mjs",
+    "export:web": "expo export --platform web && node scripts/prepare-web.mjs",
+    "export:native": "expo export --platform ios --platform android",
+    "release:check": "node scripts/release.mjs",
+    "release:patch": "node scripts/release.mjs bump",
+    "test:security": "node --test tests/dependency-*-security.test.mjs",
+    "verify:security": "node scripts/verify-security-patches.mjs && pnpm test:security"
+  },
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "expo": {
+    "autolinking": {
+      "android": {
+        "buildFromSource": [
+          "expo-media-library"
+        ]
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lumare17/hamiliya-mobile-open.git"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "Хамилия Open",
+    "slug": "hamiliya-mobile-open",
+    "version": "0.0.22",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "hamiliya-open",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "io.github.lumare17.hamiliya.open",
+      "supportsTablet": false,
+      "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true,
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "buildNumber": "22"
+    },
+    "android": {
+      "package": "io.github.lumare17.hamiliya.open",
+      "adaptiveIcon": {
+        "backgroundColor": "#F7F4EF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": true,
+      "permissions": [],
+      "versionCode": 22
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "asyncRoutes": false
+        }
+      ],
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 148,
+          "resizeMode": "contain",
+          "backgroundColor": "#F7F4EF"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "description": "Открытая версия приложения Хамилия с демонстрационными материалами."
+  }
+}
